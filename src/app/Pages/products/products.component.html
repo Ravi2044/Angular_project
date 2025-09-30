@@ -1,0 +1,49 @@
+<div *ngIf="!loading && products.length > 0" class="row">
+  <div class="col-md-3 mb-4" *ngFor="let p of products">
+  <div class="card shadow-sm border-0" style="height: 360px; border-radius: 10px;">
+    <!-- Product Image -->
+    <img 
+      [src]="p.thumbnail" 
+      class="card-img-top" 
+      [alt]="p.title" 
+      style="height:180px; object-fit:cover; border-top-left-radius:10px; border-top-right-radius:10px;"
+    >
+
+    <!-- Card Body -->
+    <div class="card-body d-flex flex-column p-2">
+      <h6 class="card-title text-truncate mb-1">{{ p.title }}</h6>
+
+      <!-- Description (shortened) -->
+      <p class="card-text text-muted small mb-1"
+         [ngStyle]="expanded[p.id] ? {} : {'height.px': 40, 'overflow': 'hidden'}">
+        {{ p.description }}
+      </p>
+
+      <a href="javascript:void(0)" class="text-primary see-more mb-2" (click)="toggleDescription(p.id)">
+        {{ expanded[p.id] ? 'See less' : 'See more' }}
+      </a>
+
+      <!-- Price + Rating -->
+      <div class="d-flex justify-content-between align-items-center mt-auto">
+        <span class="text-success fw-bold">₹{{ p.price }}</span>
+        <span class="badge bg-warning text-dark">⭐ {{ p.rating }}</span>
+      </div>
+
+      <!-- Stock -->
+      <span class="badge mt-2" [ngClass]="p.stock > 0 ? 'bg-success' : 'bg-danger'">
+        {{ p.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+      </span>
+
+      <!-- Add to Cart -->
+      <button 
+        class="btn btn-primary btn-sm w-100 mt-2"
+        [disabled]="p.stock === 0" (click)="addToCart(p)">
+        <i class="bi bi-cart-plus"></i> Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+

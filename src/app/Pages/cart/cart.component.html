@@ -1,0 +1,83 @@
+<div class="container my-5">
+  <h3 class="mb-4 fw-bold">🛒 Your Shopping Cart</h3>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <!-- Empty Cart -->
+  <div *ngIf="!loading && cartItems.length === 0" class="text-center my-5">
+    <img src="assets/images/empty-cart.png" alt="Empty Cart" style="width:150px;" class="mb-3" />
+    <p class="text-muted fs-5">Your cart is empty. Start adding products!</p>
+    <a routerLink="/products" class="btn btn-outline-primary mt-2">Browse Products</a>
+  </div>
+
+  <!-- Cart Items -->
+  <div *ngIf="!loading && cartItems.length > 0" class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th style="width:150px;">Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let it of cartItems">
+              <td>
+                <div class="d-flex align-items-center">
+                  <img *ngIf="it.thumbnail" [src]="it.thumbnail"
+                       class="rounded me-3 border"
+                       style="width:70px; height:70px; object-fit:cover;" />
+                  <div>
+                    <div class="fw-semibold">{{ it.title }}</div>
+                    <small class="text-muted">{{ it.category }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>₹{{ it.price }}</td>
+            <td>
+  <div class="d-flex align-items-center">
+    <button class="btn btn-sm btn-outline-secondary me-2"
+            (click)="decrease(it.cartItemId)" [disabled]="it.quantity <= 1">−</button>
+    <span>{{ it.quantity }}</span>
+    <button class="btn btn-sm btn-outline-secondary ms-2"
+            (click)="increase(it.cartItemId)">+</button>
+  </div>
+</td>
+
+              <td class="fw-bold">₹{{ it.totalPrice }}</td>
+              <td>
+                <button class="btn btn-sm btn-danger" (click)="removeItem(it.cartItemId)">
+                  <i class="bi bi-trash"></i> Remove
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Summary -->
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <div>
+          <span class="fw-semibold">Total Items:</span> {{ cartItems.length }}
+        </div>
+        <div>
+          <h5 class="mb-0">Grand Total: <span class="text-success">₹{{ totalAmount }}</span></h5>
+        </div>
+      </div>
+
+      <!-- Checkout Button -->
+      <div class="text-end mt-4">
+        <button class="btn btn-lg btn-success px-4" (click)="checkout()">
+          Proceed to Checkout <i class="bi bi-arrow-right-circle ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

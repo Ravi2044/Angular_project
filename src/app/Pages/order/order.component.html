@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">My Orders</h2>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="text-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading your orders...</span>
+    </div>
+    <p class="mt-2">Loading your orders...</p>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="alert alert-danger text-center">
+    {{ error }}
+  </div>
+
+  <!-- Orders table -->
+  <div *ngIf="orders.length > 0" class="table-responsive">
+    <table class="table table-hover table-striped align-middle shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Order ID</th>
+          <th scope="col">Total Amount</th>
+          <th scope="col">Order Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>#{{ order.orderId }}</td>
+          <td><span class="badge bg-success">{{ order.totalAmount | currency }}</span></td>
+          <td>{{ order.orderDate | date:'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No orders -->
+  <div *ngIf="orders.length === 0 && !loading" class="alert alert-info text-center">
+    <i class="bi bi-bag-x-fill"></i> You have no orders yet.
+  </div>
+</div>
